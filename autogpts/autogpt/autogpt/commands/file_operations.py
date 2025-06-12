@@ -168,6 +168,7 @@ def read_file(filename: Path, agent: Agent) -> str:
 def ingest_file(
     filename: str,
     memory: VectorMemory,
+    agent: Agent,
 ) -> None:
     """
     Ingest a file by reading its content, splitting it into chunks with a specified
@@ -176,10 +177,11 @@ def ingest_file(
     Args:
         filename: The name of the file to ingest
         memory: An object with an add() method to store the chunks in memory
+        agent: The agent handling the workspace
     """
     try:
         logger.info(f"Ingesting file {filename}")
-        content = read_file(filename)
+        content = read_file(Path(filename), agent)
 
         # TODO: differentiate between different types of files
         file_memory = MemoryItem.from_text_file(content, filename)
